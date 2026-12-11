@@ -35,3 +35,14 @@ jobs:
 
       - uses: actions/deploy-pages@v4
         id: deployment
+
+      - name: Configure Firebase Hosting
+        run: |
+          echo '{"hosting":{"public":"site","ignore":["firebase.json","**/.*","**/node_modules/**"]}}' > firebase.json
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: uchti-ca5c0
+          channelId: live
