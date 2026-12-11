@@ -27,6 +27,11 @@ jobs:
           unzip -o "$ZIP" -d site
           test -f site/index.html
 
+      - name: Add authentication test
+        run: |
+          cp auth-test.html site/auth-test.html
+          test -f site/auth-test.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
